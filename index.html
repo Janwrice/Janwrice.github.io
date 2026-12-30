@@ -6,168 +6,38 @@
     <title>Janwrice's Blog</title>
     <script>(function(){var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);})()</script>
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="orbit.css">
     <style>
-        .content-main {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .hero {
-            flex: 0 0 75vh;
+        .external-links {
             display: flex;
             align-items: center;
             justify-content: center;
-            position: relative;
-        }
-
-        .hero::before,
-        .hero::after {
-            content: '';
-            position: absolute;
-            border-radius: 50%;
-            pointer-events: none;
-            z-index: -1;
-        }
-
-        .hero::before {
-            width: 600px;
-            height: 600px;
-            background: radial-gradient(circle,
-                rgba(99, 102, 241, 0.35) 0%,
-                rgba(99, 102, 241, 0.18) 20%,
-                rgba(99, 102, 241, 0.06) 45%,
-                transparent 70%);
-            top: 45%;
-            left: 42%;
-            transform: translate(-50%, -50%);
-            animation: floatBlue 8s ease-in-out infinite;
-        }
-
-        .hero::after {
-            width: 500px;
-            height: 500px;
-            background: radial-gradient(circle,
-                rgba(168, 85, 247, 0.30) 0%,
-                rgba(168, 85, 247, 0.14) 20%,
-                rgba(168, 85, 247, 0.04) 45%,
-                transparent 70%);
-            top: 58%;
-            left: 58%;
-            transform: translate(-50%, -50%);
-            animation: floatPurple 10s ease-in-out infinite;
-        }
-
-        @keyframes floatBlue {
-            0%   { transform: translate(-50%, -50%) translate(0, 0) scale(1); }
-            25%  { transform: translate(-50%, -50%) translate(40px, -30px) scale(1.12); }
-            50%  { transform: translate(-50%, -50%) translate(-20px, 20px) scale(1.04); }
-            75%  { transform: translate(-50%, -50%) translate(-50px, -10px) scale(1.10); }
-            100% { transform: translate(-50%, -50%) translate(0, 0) scale(1); }
-        }
-
-        @keyframes floatPurple {
-            0%   { transform: translate(-50%, -50%) translate(0, 0) scale(1); }
-            25%  { transform: translate(-50%, -50%) translate(-35px, 25px) scale(1.08); }
-            50%  { transform: translate(-50%, -50%) translate(20px, -15px) scale(0.96); }
-            75%  { transform: translate(-50%, -50%) translate(40px, 10px) scale(1.06); }
-            100% { transform: translate(-50%, -50%) translate(0, 0) scale(1); }
-        }
-
-        [data-theme="dark"] .hero::before {
-            background: radial-gradient(circle,
-                rgba(99, 102, 241, 0.50) 0%,
-                rgba(99, 102, 241, 0.25) 20%,
-                rgba(99, 102, 241, 0.08) 45%,
-                transparent 70%);
-        }
-
-        [data-theme="dark"] .hero::after {
-            background: radial-gradient(circle,
-                rgba(168, 85, 247, 0.45) 0%,
-                rgba(168, 85, 247, 0.20) 20%,
-                rgba(168, 85, 247, 0.06) 45%,
-                transparent 70%);
-        }
-
-        .hero h1 {
-            font-size: 56px;
-            font-weight: 800;
-            color: var(--black);
-            letter-spacing: 2px;
-            position: relative;
-            z-index: 1;
-        }
-
-        .hero h1 span {
-            color: var(--blue);
-        }
-
-        .external-links {
-            flex: 1;
-            display: flex;
-            align-items: center;
-            gap: 40px;
-            padding: 0 60px;
+            gap: 24px;
+            margin: 12px 0 5svh;
         }
 
         .external-links a {
             display: inline-flex;
             align-items: center;
             gap: 8px;
+            min-height: 44px;
             text-decoration: none;
-            color: var(--gray);
-            font-size: 16px;
+            color: var(--black);
             font-weight: 500;
-            padding: 10px 24px;
-            border: 1px solid var(--gray-light);
-            border-radius: 8px;
-            transition: all 0.2s;
+            transition: color .2s;
         }
 
-        .external-links a:hover {
+        .external-links a:hover,
+        .external-links a:focus-visible {
             color: var(--blue);
-            border-color: var(--blue);
-            background-color: var(--blue-light);
         }
 
-        /* ── 移动端 ── */
-        @media (max-width: 768px) {
-            .hero {
-                flex: 0 0 auto;
-                min-height: 30vh;
-                padding-top: 20px;
-            }
-
-            .hero::before {
-                width: 320px;
-                height: 320px;
-            }
-
-            .hero::after {
-                width: 270px;
-                height: 270px;
-            }
-
-            .hero h1 {
-                font-size: 32px;
-                letter-spacing: 1px;
-            }
-
+        @container (max-width: 510px) {
             .external-links {
-                flex: 1;
-                flex-direction: column;
-                align-items: stretch;
-                gap: 12px;
-                padding: 0 16px 40px;
-                justify-content: flex-end;
-            }
-
-            .external-links a {
-                justify-content: center;
-                padding: 12px 20px;
+                margin-top: 24px;
+                gap: 5cqi;
             }
         }
-
     </style>
 </head>
 <body class="sidebar-hidden">
@@ -175,22 +45,49 @@
         <a href="#" class="navbar-brand"><span>J</span>anwrice</a>
         <div class="navbar-right">
             <ul class="navbar-links">
-                <li><a href="index.html">首页</a></li>
+                <li><a href="index.html" class="active" aria-current="page">首页</a></li>
                 <li><a href="blog.html">博客</a></li>
                 <li><a href="about.html">关于</a></li>
             </ul>
         </div>
     </nav>
     <div class="page-layout">
-        <div class="content-main">
+        <main class="content-main">
             <div class="hero">
+                <svg class="orbit" viewBox="0 0 760 300" aria-hidden="true" fill="currentColor">
+                    <g transform="rotate(-6.5 380 150)">
+                        <ellipse cx="380" cy="150" rx="348" ry="112" fill="none" stroke="currentColor" stroke-opacity=".24" vector-effect="non-scaling-stroke"/>
+                        <circle cx="604" cy="64.3" r="6"/>
+                        <circle cx="604" cy="64.3" r="12" opacity=".12"/>
+                        <circle cx="145" cy="232.6" r="4" opacity=".7"/>
+                    </g>
+                    <path d="M86 82q1 13 13 14-12 1-13 14-1-13-13-14 12-1 13-14Z"/>
+                    <path d="M680 194q1 9 10 10-9 1-10 10-1-9-10-10 9-1 10-10Z"/>
+                </svg>
                 <h1><span>J</span>anwrice's&nbsp;Blog</h1>
             </div>
             <div class="external-links">
-                <a href="https://github.com/Janwrice" target="_blank" rel="noopener">GitHub</a>
-                <a href="https://space.bilibili.com/266593795" target="_blank" rel="noopener">Bilibili</a>
+                <a href="https://github.com/Janwrice" target="_blank" rel="noopener">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.8-.25.8-.56v-2.16c-3.25.7-3.93-1.38-3.93-1.38-.53-1.35-1.3-1.7-1.3-1.7-1.06-.73.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.79 2.74 1.27 3.41.97.11-.75.41-1.27.74-1.56-2.6-.3-5.32-1.3-5.32-5.78 0-1.28.45-2.32 1.2-3.14-.12-.3-.52-1.49.12-3.1 0 0 .98-.32 3.2 1.19a11.3 11.3 0 0 1 5.84 0c2.22-1.51 3.2-1.19 3.2-1.19.64 1.61.24 2.8.12 3.1a4.5 4.5 0 0 1 1.2 3.14c0 4.49-2.73 5.48-5.33 5.77.42.36.79 1.07.79 2.16v3.19c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/>
+                    </svg>
+                    GitHub
+                </a>
+                <a href="https://space.bilibili.com/266593795" target="_blank" rel="noopener">
+                    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true">
+                        <rect x="2" y="6.5" width="20" height="15" rx="4"/>
+                        <path d="m7 2 4 4m6-4-4 4M8 12v3m8-3v3"/>
+                    </svg>
+                    Bilibili
+                </a>
+                <a href="friends.html">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.72M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.72-1.72"/>
+                    </svg>
+                    友链
+                </a>
             </div>
-        </div>
+        </main>
         <aside class="sidebar">
             <span class="sidebar-title">最近文章</span>
             <ul class="sidebar-post-list" id="recent-posts"></ul>

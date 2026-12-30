@@ -539,3 +539,8 @@ body {
         font-size: 12px;
     }
 }
+
+@media (max-width: 360px) {
+    .navbar { padding: 0 10px; }
+    .navbar-links, .navbar-right { gap: 8px; }
+}

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>友链 - Janwrice's Blog</title>
+    <script>(function(){var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);})()</script>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="orbit.css">
+    <style>
+        .content-main {
+            padding: 40px 32px;
+        }
+
+        .hero {
+            width: min(100%, 470px);
+        }
+
+        .hero h1 {
+            font-size: 10cqi;
+            letter-spacing: .08em;
+            padding-left: .08em;
+        }
+
+        .friends {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            width: min(100%, 1060px);
+            margin: 36px 0 6svh;
+        }
+
+        .friend {
+            flex: 1 1 290px;
+            max-width: 340px;
+            min-width: 0;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 22px;
+            border: 1px solid var(--gray-light);
+            border-radius: 16px;
+            text-decoration: none;
+            color: var(--black);
+            background: color-mix(in srgb, var(--white) 80%, transparent);
+            box-shadow: 0 6px 24px rgb(0 0 0 / 5%);
+            transition: border-color .2s, color .2s, box-shadow .2s;
+        }
+
+        .friend:hover, .friend:focus-visible {
+            border-color: var(--blue);
+            color: var(--blue);
+            box-shadow: 0 6px 24px color-mix(in srgb, var(--blue) 12%, transparent);
+        }
+
+        .avatar {
+            flex: none;
+            display: grid;
+            place-items: center;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: var(--blue-light);
+            color: var(--blue);
+            font-size: 24px;
+            font-weight: 700;
+            object-fit: cover;
+        }
+
+        .friend-info {
+            overflow-wrap: anywhere;
+        }
+
+        .friend-name {
+            font-size: 18px;
+            word-break: keep-all;
+        }
+
+        .friend-details {
+            display: block;
+            margin-top: 4px;
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        .friend svg {
+            flex: none;
+            margin-left: auto;
+        }
+
+        @container (max-width: 340px) {
+            .friend { padding: 16px; gap: 12px; }
+            .friend-name { font-size: 16px; }
+        }
+    </style>
+</head>
+<body class="sidebar-hidden">
+    <nav class="navbar">
+        <a href="index.html" class="navbar-brand"><span>J</span>anwrice</a>
+        <div class="navbar-right">
+            <ul class="navbar-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="blog.html">博客</a></li>
+                <li><a href="about.html">关于</a></li>
+            </ul>
+        </div>
+    </nav>
+    <div class="page-layout">
+        <main class="content-main">
+            <div class="hero">
+                <svg class="orbit" viewBox="0 0 760 300" aria-hidden="true" fill="currentColor">
+                    <g transform="rotate(-9 380 150)">
+                        <ellipse cx="380" cy="150" rx="348" ry="112" fill="none" stroke="currentColor" stroke-opacity=".24" vector-effect="non-scaling-stroke"/>
+                        <circle cx="604" cy="64.3" r="6"/>
+                        <circle cx="604" cy="64.3" r="12" opacity=".12"/>
+                        <circle cx="145" cy="232.6" r="4" opacity=".7"/>
+                    </g>
+                    <path d="M86 82q1 13 13 14-12 1-13 14-1-13-13-14 12-1 13-14Z"/>
+                    <path d="M680 194q1 9 10 10-9 1-10 10-1-9-10-10 9-1 10-10Z"/>
+                </svg>
+                <h1>友情<span>链接</span></h1>
+            </div>
+            <div class="friends" id="friends"></div>
+            <template id="friend-card">
+                <a class="friend" target="_blank" rel="noopener">
+                    <span class="avatar" aria-hidden="true"></span>
+                    <span class="friend-info">
+                        <strong class="friend-name"></strong>
+                        <span class="friend-details"></span>
+                    </span>
+                    <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 13 13 3M4 3h9v9"/>
+                    </svg>
+                </a>
+            </template>
+        </main>
+        <aside class="sidebar">
+            <span class="sidebar-title">最近文章</span>
+            <ul class="sidebar-post-list" id="recent-posts"></ul>
+        </aside>
+    </div>
+    <script src="friends.js"></script>
+    <script src="posts.js"></script>
+    <script src="sidebar.js"></script>
+    <script src="theme.js"></script>
+    <script src="mobile-nav.js"></script>
+</body>
+</html>
